@@ -18,7 +18,32 @@
 // les constantes analyseSol et besoinsCultures y sont donc utilisables.
 // =========================================================
 
-// ===== MENU =====
+/* ===== MENU ===== */
+
+// On récupère le bouton et le menu dans le HTML.
+const boutonMenu = document.querySelector(".menu-burger");
+const menuPrincipal = document.querySelector("#menu-principal");
+
+// On vérifie que ces éléments existent sur la page.
+if (boutonMenu && menuPrincipal) {
+
+  // Au clic, on ouvre ou ferme le menu.
+  boutonMenu.addEventListener("click", function () {
+
+    const menuOuvert = menuPrincipal.classList.toggle("ouvert");
+
+    // On actualise l'état du bouton pour l'accessibilité.
+    boutonMenu.setAttribute("aria-expanded", menuOuvert);
+
+    // On adapte le texte accessible du bouton.
+    boutonMenu.setAttribute(
+      "aria-label",
+      menuOuvert ? "Fermer le menu" : "Ouvrir le menu"
+    );
+
+  });
+
+}
 
 
 // ===== OUTIL DE RECOMMANDATION (pages/recommandation.html) =====
