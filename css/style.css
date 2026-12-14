@@ -249,6 +249,92 @@ main {
 
 /* ===== RESPONSIVE ===== */
 
+/* ===== PAGE CARTOGRAPHIE ===== */
+
+.page-cartographie {
+  padding-top: 25px;
+  padding-bottom: 50px;
+}
+
+.cartographie-intro h1 {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+.cartographie-intro p {
+  margin-top: 0;
+  color: #68756C;
+}
+
+.cartographie-contenu {
+  display: grid;
+  grid-template-columns: 2fr 1.05fr;
+  gap: 25px;
+  align-items: start;
+  margin-top: 30px;
+}
+
+..cartographie-image img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+  display: block;
+}
+.cartographie-image {
+  background: transparent;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.carte-informations {
+  background: white;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.carte-informations h2 {
+  font-size: 20px;
+  margin-top: 0;
+}
+
+.information-ligne {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.information-ligne:last-child {
+  border-bottom: none;
+}
+
+.cartographie-explication {
+  margin-top: 20px;
+  padding: 18px;
+  background: var(--couleur-secondaire);
+  border-radius: 12px;
+}
+
+.cartographie-explication p {
+  margin: 0;
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 767px) {
+  .cartographie-contenu {
+    grid-template-columns: 1fr;
+  }
+
+  .cartographie-image img {
+    height: 260px;
+  }
+}
+
 
 /* ===== RESPONSIVE ===== */
 
