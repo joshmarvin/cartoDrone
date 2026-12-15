@@ -88,5 +88,50 @@ if (typeof analyseSol !== "undefined") {
 
 // ===== OUTIL DE RECOMMANDATION (pages/recommandation.html) =====
 
+// On récupère les éléments du formulaire.
+const formulaireRecommandation = document.querySelector(
+  "#formulaire-recommandation"
+);
+
+const listeCultures = document.querySelector("#culture");
+const champSuperficie = document.querySelector("#superficie");
+
+// On vérifie que nous sommes sur la page Recommandation
+// et que les données des cultures sont disponibles.
+if (
+
+    
+  formulaireRecommandation &&
+  listeCultures &&
+  champSuperficie &&
+  typeof besoinsCultures !== "undefined"
+) {
+
+  // ===== AFFICHER LES CULTURES =====
+
+  besoinsCultures.forEach(function (culture) {
+
+    const option = document.createElement("option");
+
+    option.value = culture.id;
+    option.textContent = culture.nom;
+
+    listeCultures.appendChild(option);
+
+  });
+
+}
+const imageCulture = document.querySelector("#image-culture");
+
+listeCultures.addEventListener("change", function () {
+  const cultureChoisie = besoinsCultures.find(function (culture) {
+    return culture.id === listeCultures.value;
+  });
+
+  if (cultureChoisie && cultureChoisie.image && imageCulture) {
+    imageCulture.src = cultureChoisie.image;
+    imageCulture.alt = "Culture de " + cultureChoisie.nom;
+  }
+});
 
 // ===== FORMULAIRE DE CONTACT (pages/contact.html) =====

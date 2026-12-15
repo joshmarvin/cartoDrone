@@ -1,19 +1,36 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="Choisissez une culture : l'outil indique si elle peut réussir sur ce sol et quelles quantités d'éléments ajouter.">
+
+  <meta name="description" content="Choisissez une culture et obtenez une recommandation selon les caractéristiques du sol.">
+
   <title>Recommandation — CartoDrone</title>
+
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/donnees.js" defer></script>
   <script src="../js/script.js" defer></script>
 </head>
+
 <body>
+
+  <!-- EN-TÊTE -->
   <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
+    <a href="../index.html" class="logo">
+      <img src="../images/logo-cartodrone.png" alt="Logo CartoDrone">
+    </a>
+
+    <button class="menu-burger"
+            type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="menu-principal">
+      ☰
+    </button>
+
+    <nav id="menu-principal" aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
         <li><a href="cartographie.html">Cartographie</a></li>
@@ -26,20 +43,129 @@
     </nav>
   </header>
 
-  <main>
-    <h1>Outil de recommandation de cultures</h1>
+  <!-- CONTENU PRINCIPAL -->
+  <main class="page-recommandation">
 
-    <!-- TODO :
-      L'utilisateur choisit une culture. La page lui indique :
-      - si la culture peut réussir ou non dans les conditions actuelles du sol ;
-      - les quantités de chaque élément à ajouter (par hectare et pour la parcelle).
-      Les données sont dans js/donnees.js (chargé avant script.js, voir le <head>),
-      la logique dans js/script.js, section OUTIL DE RECOMMANDATION.
-    -->
+    <section class="recommandation-intro">
+      <h1>Recommandation des cultures</h1>
+      <p>
+        Vérifiez si une culture est adaptée à votre sol et obtenez
+        les apports recommandés.
+      </p>
+    </section>
+
+    <div class="recommandation-contenu">
+
+      <!-- COLONNE GAUCHE : SÉLECTION -->
+      <section class="selection-culture">
+
+        <div class="recommandation-entete">
+          <span aria-hidden="true">🌱</span>
+          <h2>Sélectionnez votre culture</h2>
+        </div>
+
+        <form id="formulaire-recommandation">
+
+          <div class="champ-recommandation">
+            <label for="culture">Culture</label>
+
+            <select id="culture" name="culture" required>
+              <option value="">Sélectionnez une culture</option>
+            </select>
+          </div>
+
+          <div class="champ-recommandation">
+            <label for="superficie">Superficie (ha)</label>
+
+            <input
+              type="number"
+              id="superficie"
+              name="superficie"
+              min="0.01"
+              step="0.01"
+              placeholder="Ex. : 2,50"
+              required>
+          </div>
+
+          <button type="submit" class="bouton-recommandation">
+            Obtenir la recommandation
+          </button>
+
+        </form>
+
+      </section>
+
+      <!-- COLONNE DROITE : RÉSULTAT -->
+      <section class="resultat-culture" aria-live="polite">
+
+        <div class="recommandation-entete">
+          <span aria-hidden="true">📊</span>
+          <h2>Résultat</h2>
+        </div>
+
+        <div class="resultat-contenu">
+
+          <div class="resultat-image">
+            <img
+              id="image-culture"
+              src="../images/tomate.jpg"
+              alt="Culture de tomates">
+          </div>
+
+          <div class="resultat-details">
+
+            <div class="statut-culture">
+              <span aria-hidden="true">✓</span>
+
+              <div>
+                <h3 id="resultat-statut">En attente</h3>
+                <p id="resultat-message">
+                  Sélectionnez une culture pour obtenir une recommandation.
+                </p>
+              </div>
+            </div>
+
+            <div class="apports-recommandes">
+
+              <h3>Apports recommandés</h3>
+
+              <div class="apport-ligne">
+                <span class="apport-symbole azote">N</span>
+                <span>Azote (N)</span>
+                <strong id="apport-azote">— kg/ha</strong>
+              </div>
+
+              <div class="apport-ligne">
+                <span class="apport-symbole phosphore">P</span>
+                <span>Phosphore (P)</span>
+                <strong id="apport-phosphore">— kg/ha</strong>
+              </div>
+
+              <div class="apport-ligne">
+                <span class="apport-symbole potassium">K</span>
+                <span>Potassium (K)</span>
+                <strong id="apport-potassium">— kg/ha</strong>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
   </main>
 
+  <!-- PIED DE PAGE -->
   <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+    <p>
+      CartoDrone · Cartographie agricole et recommandations de cultures
+      · Projet pédagogique — Brief 3
+    </p>
   </footer>
+
 </body>
 </html>
