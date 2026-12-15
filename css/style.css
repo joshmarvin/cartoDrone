@@ -1,29 +1,13 @@
 
 /* =========================================================
-   CartoDrone — feuille de style (À ÉCRIRE)
-   Une seule feuille pour toutes les pages.
-
-   Règle du brief : aucun framework ni bibliothèque CSS
-   (pas de Bootstrap, Tailwind, Bulma…).
-
-   Conseils :
-   - partez de VOTRE maquette : couleurs, polices, espacements ;
-   - déclarez votre charte graphique en variables dans :root
-     (--couleur-principale, --police-titres…) et réutilisez-les ;
-   - écrivez d'abord pour le téléphone (mobile first), puis ajoutez
-     vos points de rupture dans la section RESPONSIVE
-     avec @media (min-width: …) ;
-   - respectez « réduire les animations » (prefers-reduced-motion) ;
-   - les classes ajoutées par le JavaScript (.ouvert, .actif…)
-     sont listées ici, en commentaire, pour s'y retrouver.
+   CartoDrone — Feuille de style principale
+   HTML5 / CSS3 — Sans framework
    ========================================================= */
 
 
+/* ===== 1. VARIABLES : CHARTE GRAPHIQUE ===== */
 
-
-/* ===== VARIABLES : charte graphique ===== */
 :root {
-  /* Couleurs principales */
   --couleur-principale: #237A45;
   --couleur-secondaire: #DDF0E3;
   --couleur-fond: #F7FAF7;
@@ -31,22 +15,18 @@
   --couleur-blanche: #FFFFFF;
   --couleur-bordure: #E2EAE4;
 
-  /* Polices */
   --police-principale: Arial, sans-serif;
   --police-titres: Arial, sans-serif;
 
-  /* Espacements */
   --espace-petit: 10px;
   --espace-moyen: 20px;
   --espace-grand: 40px;
 
-  /* Arrondis */
   --arrondi: 12px;
 }
 
-/* ===== BASE ===== */
 
-
+/* ===== 2. BASE ===== */
 
 * {
   box-sizing: border-box;
@@ -67,6 +47,7 @@ body {
 img {
   max-width: 100%;
   height: auto;
+  display: block;
 }
 
 a {
@@ -80,27 +61,31 @@ h1, h2, h3 {
 }
 
 
-/* ===== EN-TÊTE ET MENU ===== */
-
-.logo img {
-  width: 150px;
-  height: auto;
-  display: block;
-}
+/* ===== 3. EN-TÊTE ET NAVIGATION ===== */
 
 header {
   display: flex;
   flex-direction: column;
   gap: 15px;
+  align-items: center;
   background-color: var(--couleur-blanche);
-  padding: 20px;
+  padding: 15px 20px;
   border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.logo img {
+  width: 150px;
+  height: auto;
 }
 
 header > a {
   color: var(--couleur-principale);
   font-size: 24px;
   font-weight: bold;
+}
+
+nav {
+  width: 100%;
 }
 
 nav ul {
@@ -124,6 +109,7 @@ nav a[aria-current="page"] {
   background-color: var(--couleur-secondaire);
   color: var(--couleur-principale);
 }
+
 /* Bouton du menu burger */
 
 .menu-burger {
@@ -137,55 +123,19 @@ nav a[aria-current="page"] {
 }
 
 
-/* ===== CONTENU ===== */
+/* ===== 4. CONTENU GÉNÉRAL ===== */
+
 main {
   width: min(100% - 32px, 1200px);
   margin-left: auto;
   margin-right: auto;
 }
 
-.presentation h2 {
-  margin-bottom: 24px;
-}
 
-.features__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-}
+/* ===== 5. PAGE ACCUEIL ===== */
 
+/* Bannière principale */
 
-
-.feature-card {
-  background-color: var(--couleur-blanche);
-  padding: 25px;
-  border: 1px solid var(--couleur-bordure);
-  border-radius: var(--arrondi);
-}
-
-.feature-card h3 {
-  color: var(--couleur-principale);
-}
-
-.feature-card a {
-  display: inline-block;
-  font-weight: bold;
-  margin-top: 10px;
-}
-.feature-card {
-  min-height: 80px;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 15px;
-  padding: 15px;
-}
-
-
-.feature-card a {
-  margin-top: auto;
-  padding-top: 20px;
-}
 .hero {
   display: grid;
   grid-template-columns: 1fr;
@@ -205,6 +155,14 @@ main {
   border-radius: var(--arrondi);
 }
 
+.titre-vert {
+  color: #168044;
+}
+
+.titre-brun {
+  color: #8B4B24;
+}
+
 .bouton-principal {
   display: inline-block;
   background-color: var(--couleur-principale);
@@ -214,42 +172,99 @@ main {
   font-weight: bold;
 }
 
-/* ===== ICÔNES DES CARTES ===== */
+.bouton-principal:hover {
+  background-color: #185C34;
+}
+
+/* Cartes de présentation */
+
+.presentation h2 {
+  margin-bottom: 24px;
+}
+
+.features__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
 .feature-card {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  padding: 18px;
+  min-height: 120px;
   background-color: var(--couleur-blanche);
-  padding: 25px;
   border: 1px solid var(--couleur-bordure);
   border-radius: var(--arrondi);
-  min-height: 280px;
-  display: flex;
-  flex-direction: column;
+}
+
+/* Icône à gauche */
+
+.feature-card__icon {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  font-size: 30px;
+  color: var(--couleur-principale);
+  text-align: center;
+}
+
+/* Titres, paragraphes et liens */
+
+.feature-card h3,
+.feature-card p,
+.feature-card a {
+  grid-column: 2;
 }
 
 .feature-card h3 {
+  margin: 0 0 5px;
   color: var(--couleur-principale);
-  margin-top: 0;
+  font-size: 16px;
+}
+
+.feature-card p {
+  margin: 0;
+  font-size: 13px;
+  color: #68756C;
 }
 
 .feature-card a {
   display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
   font-weight: bold;
-  margin-top: auto;
-  padding-top: 20px;
 }
 
-/* ===== FORMULAIRES ===== */
+/* Compatibilité si le contenu est regroupé dans un div */
+
+.feature-card__content {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.feature-card__content h3 {
+  margin: 0 0 5px;
+  color: var(--couleur-principale);
+  font-size: 16px;
+}
+
+.feature-card__content p {
+  margin: 0;
+  font-size: 13px;
+  color: #68756C;
+}
+
+.feature-card__content a {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: bold;
+}
 
 
-/* ===== PIED DE PAGE ===== */
-
-
-/* ===== RESPONSIVE ===== */
-
-/* ===== RESPONSIVE ===== */
-
-/* ===== RESPONSIVE ===== */
-
-/* ===== PAGE CARTOGRAPHIE ===== */
+/* ===== 6. PAGE CARTOGRAPHIE ===== */
 
 .page-cartographie {
   padding-top: 25px;
@@ -274,22 +289,22 @@ main {
   margin-top: 30px;
 }
 
-..cartographie-image img {
+.cartographie-image {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.cartographie-image img {
   width: 100%;
   height: 380px;
   object-fit: cover;
   object-position: center;
   border-radius: 12px;
-  display: block;
-}
-.cartographie-image {
-  background: transparent;
-  overflow: hidden;
-  border-radius: 12px;
 }
 
 .carte-informations {
-  background: white;
+  background-color: var(--couleur-blanche);
   border: 1px solid var(--couleur-bordure);
   border-radius: 14px;
   padding: 20px;
@@ -302,10 +317,16 @@ main {
 
 .information-ligne {
   display: flex;
-  flex-direction: column;
-  gap: 5px;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
   padding: 15px 0;
   border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.information-ligne strong {
+  text-align: right;
 }
 
 .information-ligne:last-child {
@@ -315,7 +336,7 @@ main {
 .cartographie-explication {
   margin-top: 20px;
   padding: 18px;
-  background: var(--couleur-secondaire);
+  background-color: var(--couleur-secondaire);
   border-radius: 12px;
 }
 
@@ -323,22 +344,154 @@ main {
   margin: 0;
 }
 
-/* Adaptation mobile */
 
-@media (max-width: 767px) {
-  .cartographie-contenu {
-    grid-template-columns: 1fr;
-  }
+/* ===== 7. PAGE FOSSE PÉDOLOGIQUE ===== */
 
-  .cartographie-image img {
-    height: 260px;
-  }
+.page-fosse {
+  padding-top: 20px;
+  padding-bottom: 30px;
+}
+
+.fosse-intro h1 {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+.fosse-intro p {
+  color: #68756C;
+  margin-top: 0;
+}
+
+.fosse-contenu {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 25px;
+  align-items: center;
+  margin-top: 25px;
+}
+
+.fosse-image {
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.fosse-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.horizons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.horizon-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  background-color: var(--couleur-blanche);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 12px;
+}
+
+.horizon-lettre {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.horizon-a {
+  background-color: #E5F3E8;
+  color: #237A45;
+}
+
+.horizon-b {
+  background-color: #F8EDE2;
+  color: #9A6338;
+}
+
+.horizon-c {
+  background-color: #FFF3DC;
+  color: #B78330;
+}
+
+.horizon-description {
+  flex: 1;
+}
+
+.horizon-description h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+.horizon-description p {
+  font-size: 13px;
+  margin: 0;
+  color: #68756C;
+}
+
+.horizon-profondeur {
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--couleur-principale);
+}
+
+.horizon-card:nth-child(2) .horizon-profondeur {
+  color: #9A6338;
+}
+
+.horizon-card:nth-child(3) .horizon-profondeur {
+  color: #B78330;
+}
+
+.fosse-video {
+  margin-top: 25px;
+  padding: 12px 16px;
+  background-color: var(--couleur-secondaire);
+  border-radius: 10px;
+}
+
+.fosse-video p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: bold;
 }
 
 
-/* ===== RESPONSIVE ===== */
+/* ===== 8. PIED DE PAGE ===== */
 
-/* Téléphones */
+footer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 15px 20px;
+  margin-top: 30px;
+  background-color: var(--couleur-blanche);
+  border-top: 1px solid var(--couleur-bordure);
+}
+
+footer p {
+  margin: 0;
+  text-align: center;
+}
+
+
+/* ===== 9. RESPONSIVE : TÉLÉPHONES ===== */
+
 @media (max-width: 767px) {
 
   header {
@@ -346,6 +499,10 @@ main {
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+  }
+
+  .logo img {
+    width: 120px;
   }
 
   .menu-burger {
@@ -358,17 +515,47 @@ main {
     width: 100%;
   }
 
-  /* Menu ouvert par JavaScript */
+  /* Classe ajoutée par JavaScript */
   nav.ouvert {
     display: block;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__image img {
+    height: 260px;
   }
 
   .features__grid {
     grid-template-columns: 1fr;
   }
+
+  .cartographie-contenu {
+    grid-template-columns: 1fr;
+  }
+
+  .cartographie-image img {
+    height: 260px;
+  }
+
+  .fosse-contenu {
+    grid-template-columns: 1fr;
+  }
+
+  .fosse-image {
+    height: 280px;
+  }
+
+  .horizon-card {
+    flex-wrap: wrap;
+  }
 }
 
-/* Tablettes */
+
+/* ===== 10. RESPONSIVE : TABLETTES ===== */
+
 @media (min-width: 768px) {
 
   header {
@@ -401,13 +588,14 @@ main {
     height: 380px;
   }
 
-.features__grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  .features__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-}
 
-/* Grands écrans */
+/* ===== 11. RESPONSIVE : GRANDS ÉCRANS ===== */
+
 @media (min-width: 1100px) {
 
   .features__grid {
@@ -415,36 +603,200 @@ main {
   }
 }
 
-/* Respect des préférences de réduction des animations */
+
+/* ===== 12. ACCESSIBILITÉ ===== */
+
 @media (prefers-reduced-motion: reduce) {
 
   html {
     scroll-behavior: auto;
   }
 }
-.titre-vert {
-  color: #168044;
+
+/* =========================================
+   PAGE ANALYSES DU SOL
+========================================= */
+
+.page-analyses {
+  padding-top: 25px;
+  padding-bottom: 30px;
 }
 
-.titre-brun {
-  color: #8B4B24;
+/* Introduction */
+
+.analyses-intro h1 {
+  font-size: 28px;
+  margin-bottom: 5px;
 }
 
-/* ===== PIED DE PAGE ===== */
+.analyses-intro p {
+  color: #68756C;
+  margin-top: 0;
+}
 
-footer {
-  width: 100%;
+/* Bandeau des résultats */
+
+.resultats-bandeau {
   display: flex;
-  justify-content: center;
   align-items: center;
-  text-align: center;
+  gap: 15px;
   padding: 15px 20px;
-  margin-top: 30px;
-  background-color: var(--couleur-blanche);
-  border-top: 1px solid var(--couleur-bordure);
+  margin: 25px 0;
+  background-color: #E5F3E8;
+  border-radius: 12px;
 }
 
-footer p {
+.resultats-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  background-color: #168044;
+  color: white;
+  border-radius: 50%;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.resultats-texte {
+  flex: 1;
+}
+
+.resultats-texte h2 {
+  font-size: 18px;
   margin: 0;
-  text-align: center;
+}
+
+.resultats-texte p {
+  font-size: 14px;
+  color: #68756C;
+  margin: 3px 0 0;
+}
+
+.resultats-bandeau > strong {
+  font-size: 13px;
+}
+
+/* Grille des six analyses */
+
+.analyses-grille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Cartes individuelles */
+
+.analyse-card {
+  background-color: white;
+  border-radius: 14px;
+  padding: 20px;
+  min-height: 145px;
+  border: 1px solid var(--couleur-bordure);
+}
+
+.analyse-entete {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.analyse-entete h2 {
+  font-size: 14px;
+  font-weight: normal;
+  margin: 0;
+}
+
+.analyse-symbole {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.symbole-ph {
+  background: #E5F3E8;
+  color: #237A45;
+}
+
+.symbole-n {
+  background: #E8F0F8;
+  color: #527DA5;
+}
+
+.symbole-p {
+  background: #F8EDE2;
+  color: #A9793F;
+}
+
+.symbole-k {
+  background: #F0E8F8;
+  color: #8660A5;
+}
+
+.symbole-mo {
+  background: #F8EDE2;
+  color: #9A6338;
+}
+
+.symbole-texture {
+  background: #F0EFE9;
+  color: #77736A;
+}
+
+.analyse-valeur {
+  display: block;
+  color: var(--couleur-principale);
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.analyse-card p {
+  font-size: 12px;
+  color: #68756C;
+  margin: 0;
+}
+
+/* Remarque */
+
+.analyses-remarque {
+  margin-top: 18px;
+  font-size: 12px;
+  color: #68756C;
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 767px) {
+
+  .analyses-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .resultats-bandeau {
+    flex-wrap: wrap;
+  }
+
+  .resultats-bandeau > strong {
+    width: 100%;
+    margin-left: 53px;
+  }
+}
+
+/* Tablettes */
+
+@media (min-width: 768px) and (max-width: 1099px) {
+
+  .analyses-grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
 }

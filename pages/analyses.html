@@ -1,17 +1,27 @@
+
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="Résultats et interprétation des analyses physico-chimiques du sol de la parcelle : pH, azote, phosphore, potassium, matière organique.">
+
+  <meta name="description" content="Résultats et interprétation des analyses physico-chimiques du sol de la parcelle.">
+
   <title>Analyses du sol — CartoDrone</title>
+
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/script.js" defer></script>
 </head>
+
 <body>
+
+  <!-- EN-TÊTE -->
   <header>
-    <a href="../index.html">CartoDrone</a>
+    <a href="../index.html" class="logo">
+      <img src="../images/logo-cartodrone.png" alt="Logo CartoDrone">
+    </a>
+
     <nav aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
@@ -25,19 +35,101 @@
     </nav>
   </header>
 
-  <main>
-    <h1>Analyses du sol</h1>
+  <!-- CONTENU PRINCIPAL -->
+  <main class="page-analyses">
 
-    <!-- TODO :
-      Présentez les analyses physico-chimiques de vos échantillons (pH, azote,
-      phosphore, potassium, matière organique…) : méthode, résultats, interprétation.
-      Ajoutez au moins un lien vers une ressource web fiable.
-      Ces résultats sont aussi ceux de analyseSol dans js/donnees.js.
-    -->
+    <section class="analyses-intro">
+      <h1>Analyses physico-chimiques du sol</h1>
+      <p>Découvrez les caractéristiques du sol à partir des résultats d'analyse.</p>
+    </section>
+
+    <!-- BANDEAU DES RÉSULTATS -->
+    <section class="resultats-bandeau">
+
+      <span class="resultats-icone" aria-hidden="true">✓</span>
+
+      <div class="resultats-texte">
+        <h2>Résultats de l'analyse du sol</h2>
+        <p>Les valeurs seront complétées à partir des résultats du laboratoire.</p>
+      </div>
+
+      <strong>Parcelle étudiée</strong>
+
+    </section>
+
+    <!-- CARTES DES ANALYSES -->
+    <section class="analyses-grille">
+
+      <article class="analyse-card">
+        <div class="analyse-entete">
+          <span class="analyse-symbole symbole-ph">pH</span>
+          <h2>Acidité du sol</h2>
+        </div>
+        <strong class="analyse-valeur">À renseigner</strong>
+        <p>Valeur du laboratoire</p>
+      </article>
+
+      <article class="analyse-card">
+        <div class="analyse-entete">
+          <span class="analyse-symbole symbole-n">N</span>
+          <h2>Azote</h2>
+        </div>
+        <strong class="analyse-valeur">À renseigner</strong>
+        <p>Quantité en kg/ha</p>
+      </article>
+
+      <article class="analyse-card">
+        <div class="analyse-entete">
+          <span class="analyse-symbole symbole-p">P</span>
+          <h2>Phosphore</h2>
+        </div>
+        <strong class="analyse-valeur">À renseigner</strong>
+        <p>Quantité en kg/ha</p>
+      </article>
+
+      <article class="analyse-card">
+        <div class="analyse-entete">
+          <span class="analyse-symbole symbole-k">K</span>
+          <h2>Potassium</h2>
+        </div>
+        <strong class="analyse-valeur">À renseigner</strong>
+        <p>Quantité en kg/ha</p>
+      </article>
+
+      <article class="analyse-card">
+        <div class="analyse-entete">
+          <span class="analyse-symbole symbole-mo">◯</span>
+          <h2>Matière organique</h2>
+        </div>
+        <strong class="analyse-valeur">À renseigner</strong>
+        <p>Teneur du sol</p>
+      </article>
+
+      <article class="analyse-card">
+        <div class="analyse-entete">
+          <span class="analyse-symbole symbole-texture">△</span>
+          <h2>Texture du sol</h2>
+        </div>
+        <strong class="analyse-valeur">À déterminer</strong>
+        <p>Ex. : sableuse, limoneuse, argileuse</p>
+      </article>
+
+    </section>
+
+    <!-- REMARQUE -->
+    <p class="analyses-remarque">
+      Remarque : renseigner les résultats validés du laboratoire et préciser les unités avant toute recommandation de culture.
+    </p>
+
   </main>
 
+  <!-- PIED DE PAGE -->
   <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+    <p>
+      CartoDrone · Cartographie agricole et recommandations de cultures
+      · Projet pédagogique — Brief 3
+    </p>
   </footer>
+
 </body>
 </html>

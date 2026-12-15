@@ -1,17 +1,27 @@
+
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="Réaliser une fosse pédologique et lire les horizons du sol : méthode, observations et photos de terrain.">
+
+  <meta name="description" content="Réalisation d'une fosse pédologique et observation des différents horizons du sol.">
+
   <title>Fosse pédologique — CartoDrone</title>
+
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/script.js" defer></script>
 </head>
+
 <body>
+
+  <!-- EN-TÊTE -->
   <header>
-    <a href="../index.html">CartoDrone</a>
+    <a href="../index.html" class="logo">
+      <img src="../images/logo-cartodrone.png" alt="Logo CartoDrone">
+    </a>
+
     <nav aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
@@ -25,19 +35,87 @@
     </nav>
   </header>
 
-  <main>
-    <h1>La fosse pédologique</h1>
+  <!-- CONTENU PRINCIPAL -->
+  <main class="page-fosse">
 
-    <!-- TODO :
-      Expliquez comment réaliser une fosse pédologique et décrivez les horizons
-      observés (profondeur, couleur, texture, structure, racines), avec vos photos,
-      votre capsule vidéo et au moins un lien vers une ressource web fiable.
-      Le détail complet va dans docs/rapport-fosse.md.
-    -->
+    <section class="fosse-intro">
+      <h1>Réalisation de la fosse pédologique</h1>
+
+      <p>
+        Observation des différentes couches du sol
+        pour comprendre sa structure.
+      </p>
+    </section>
+
+    <section class="fosse-contenu">
+
+      <div class="fosse-image">
+        <img src="../images/fosse.jpg"
+     alt="Profil vertical de la fosse pédologique">
+      </div>
+
+      <div class="horizons">
+
+        <article class="horizon-card">
+          <span class="horizon-lettre horizon-a">A</span>
+
+          <div class="horizon-description">
+            <h2>Horizon de surface</h2>
+            <p>
+              Couche supérieure, généralement riche en
+              matière organique et en racines.
+            </p>
+          </div>
+
+          <strong class="horizon-profondeur">0–20 cm</strong>
+        </article>
+
+        <article class="horizon-card">
+          <span class="horizon-lettre horizon-b">B</span>
+
+          <div class="horizon-description">
+            <h2>Horizon intermédiaire</h2>
+            <p>
+              Couche où peuvent s'accumuler des éléments
+              entraînés depuis la surface.
+            </p>
+          </div>
+
+          <strong class="horizon-profondeur">20–50 cm</strong>
+        </article>
+
+        <article class="horizon-card">
+          <span class="horizon-lettre horizon-c">C</span>
+
+          <div class="horizon-description">
+            <h2>Horizon d'altération</h2>
+            <p>
+              Matériau parental plus ou moins altéré,
+              situé sous les horizons supérieurs.
+            </p>
+          </div>
+
+          <strong class="horizon-profondeur">50–100 cm</strong>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="fosse-video">
+      <p>
+        ▶ Capsule vidéo : les étapes de réalisation et
+        d'observation de la fosse pédologique
+      </p>
+    </section>
+
   </main>
 
+  <!-- PIED DE PAGE -->
   <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+    <p>
+      CartoDrone · Brief 3 · Décembre 2026 · Abo Kouamé Josué
+    </p>
   </footer>
+
 </body>
 </html>
