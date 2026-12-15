@@ -11,7 +11,8 @@
   <title>Analyses du sol — CartoDrone</title>
 
   <link rel="stylesheet" href="../css/style.css">
-  <script src="../js/script.js" defer></script>
+  <script src="../js/donnees.js" defer></script>
+<script src="../js/script.js" defer></script>
 </head>
 
 <body>
@@ -65,7 +66,7 @@
           <span class="analyse-symbole symbole-ph">pH</span>
           <h2>Acidité du sol</h2>
         </div>
-        <strong class="analyse-valeur">À renseigner</strong>
+        <strong class="analyse-valeur" id="valeur-ph">À renseigner</strong>
         <p>Valeur du laboratoire</p>
       </article>
 
@@ -74,7 +75,7 @@
           <span class="analyse-symbole symbole-n">N</span>
           <h2>Azote</h2>
         </div>
-        <strong class="analyse-valeur">À renseigner</strong>
+        <strong class="analyse-valeur" id="valeur-azote">À renseigner</strong>
         <p>Quantité en kg/ha</p>
       </article>
 
@@ -83,7 +84,7 @@
           <span class="analyse-symbole symbole-p">P</span>
           <h2>Phosphore</h2>
         </div>
-        <strong class="analyse-valeur">À renseigner</strong>
+       <strong class="analyse-valeur" id="valeur-phosphore">À renseigner</strong>
         <p>Quantité en kg/ha</p>
       </article>
 
@@ -92,7 +93,7 @@
           <span class="analyse-symbole symbole-k">K</span>
           <h2>Potassium</h2>
         </div>
-        <strong class="analyse-valeur">À renseigner</strong>
+        <strong class="analyse-valeur" id="valeur-potassium">À renseigner</strong>
         <p>Quantité en kg/ha</p>
       </article>
 
@@ -101,7 +102,7 @@
           <span class="analyse-symbole symbole-mo">◯</span>
           <h2>Matière organique</h2>
         </div>
-        <strong class="analyse-valeur">À renseigner</strong>
+        <strong class="analyse-valeur" id="valeur-matiere-organique">À renseigner</strong>
         <p>Teneur du sol</p>
       </article>
 
@@ -110,7 +111,7 @@
           <span class="analyse-symbole symbole-texture">△</span>
           <h2>Texture du sol</h2>
         </div>
-        <strong class="analyse-valeur">À déterminer</strong>
+        <strong class="analyse-valeur" id="valeur-texture">À déterminer</strong>
         <p>Ex. : sableuse, limoneuse, argileuse</p>
       </article>
 

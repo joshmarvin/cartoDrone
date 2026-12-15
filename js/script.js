@@ -46,6 +46,46 @@ if (boutonMenu && menuPrincipal) {
 }
 
 
+
+// ==========================================
+// PAGE ANALYSES DU SOL
+// ==========================================
+
+
+// On vérifie que les données du sol sont disponibles.
+if (typeof analyseSol !== "undefined") {
+
+  // Cette fonction affiche une valeur ou un message d'attente.
+  function afficherAnalyse(id, valeur, unite = "") {
+
+    const element = document.getElementById(id);
+
+    // On vérifie que l'élément existe sur la page.
+    if (!element) {
+      return;
+    }
+
+    // On affiche un message si le résultat n'est pas disponible.
+    if (valeur === null || valeur === undefined || valeur === "") {
+      element.textContent = "En attente des résultats";
+    } else {
+      element.textContent = valeur + unite;
+    }
+  }
+
+  // Affichage des résultats du sol.
+  afficherAnalyse("valeur-ph", analyseSol.ph);
+  afficherAnalyse("valeur-azote", analyseSol.azote, " kg N/ha");
+  afficherAnalyse("valeur-phosphore", analyseSol.phosphore, " kg P₂O₅/ha");
+  afficherAnalyse("valeur-potassium", analyseSol.potassium, " kg K₂O/ha");
+  afficherAnalyse("valeur-matiere-organique", analyseSol.matiereOrganique, " %");
+  afficherAnalyse("valeur-texture", analyseSol.texture);
+
+}
+
+
+
+
 // ===== OUTIL DE RECOMMANDATION (pages/recommandation.html) =====
 
 
