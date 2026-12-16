@@ -183,3 +183,73 @@ if (
 }
 
 // ===== FORMULAIRE DE CONTACT (pages/contact.html) =====
+
+
+
+/* ===== FORMULAIRE DE CONTACT ===== */
+
+// Récupération du formulaire et des champs.
+const formulaireContact = document.querySelector("#formulaire-contact");
+
+const champNom = document.querySelector("#nom-contact");
+const champEmail = document.querySelector("#email-contact");
+const champSujet = document.querySelector("#sujet-contact");
+const champMessage = document.querySelector("#message-contact");
+
+const messageContactStatut = document.querySelector(
+  "#message-contact-statut"
+);
+
+// Vérifier que les éléments existent sur la page Contact.
+if (
+  formulaireContact &&
+  champNom &&
+  champEmail &&
+  champMessage &&
+  messageContactStatut
+) {
+
+  formulaireContact.addEventListener("submit", function (evenement) {
+
+    // Empêcher le rechargement de la page.
+    evenement.preventDefault();
+
+    // Récupérer les valeurs saisies.
+    const nom = champNom.value.trim();
+    const email = champEmail.value.trim();
+    const sujet = champSujet.value.trim();
+    const message = champMessage.value.trim();
+
+    // Vérifier que les champs obligatoires sont remplis.
+    if (nom === "" || email === "" || message === "") {
+      messageContactStatut.textContent =
+        "Veuillez remplir tous les champs obligatoires.";
+      return;
+    }
+
+    // Vérifier le format de l'adresse e-mail.
+    if (!champEmail.validity.valid) {
+      messageContactStatut.textContent =
+        "Veuillez saisir une adresse e-mail valide.";
+      champEmail.focus();
+      return;
+    }
+
+    // Vérifier la longueur du message.
+    if (message.length < 10) {
+      messageContactStatut.textContent =
+        "Votre message doit contenir au moins 10 caractères.";
+      champMessage.focus();
+      return;
+    }
+
+    // Afficher une confirmation de validation.
+    messageContactStatut.textContent =
+      "Votre formulaire est correctement rempli. L'envoi du message sera disponible après configuration du service d'envoi.";
+
+    // Réinitialiser le formulaire.
+    formulaireContact.reset();
+
+  });
+
+}

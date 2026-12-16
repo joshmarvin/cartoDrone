@@ -1,17 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="Contactez l'auteur du projet CartoDrone pour une question ou une demande de conseil.">
+
+  <meta name="description" content="Contactez l'équipe CartoDrone pour toute question ou remarque concernant le projet pédagogique.">
+
   <title>Contact — CartoDrone</title>
+
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/script.js" defer></script>
 </head>
+
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
+
+  <!-- EN-TÊTE -->
+  <header class="entete">
+
+    <a href="../index.html" class="logo">
+      <img src="../images/logo-cartodrone.png" alt="Logo CartoDrone">
+    </a>
+
     <nav aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
@@ -23,21 +34,155 @@
         <li><a href="contact.html" aria-current="page">Contact</a></li>
       </ul>
     </nav>
+
   </header>
 
-  <main>
-    <h1>Contact</h1>
+  <!-- CONTENU PRINCIPAL -->
+  <main class="page-contact">
 
-    <!-- TODO :
-      Formulaire de contact amélioré : en plus du nom, de l'e-mail et du message,
-      ajoutez des champs utiles aux visiteurs (profil, objet de la demande,
-      culture concernée…). Chaque champ a son <label>. La validation et les
-      messages sont gérés en JavaScript (section FORMULAIRE DE CONTACT de js/script.js).
-    -->
+    <!-- INTRODUCTION -->
+    <section class="contact-intro">
+      <h1>Contactez-nous</h1>
+
+      <p>
+        Une question ou une remarque sur le projet CartoDrone ?
+        Écrivez-nous.
+      </p>
+    </section>
+
+    <!-- CONTENU CONTACT -->
+    <section class="contact-contenu">
+
+      <!-- FORMULAIRE -->
+      <div class="contact-formulaire">
+
+        <h2>Envoyer un message</h2>
+
+        <p class="contact-note">
+          Les champs marqués d'un astérisque sont obligatoires.
+        </p>
+
+        <form id="formulaire-contact">
+
+          <div class="champ-contact">
+            <label for="nom-contact">Nom complet *</label>
+
+            <input
+              type="text"
+              id="nom-contact"
+              name="nom"
+              placeholder="Votre nom et prénom"
+              required
+            >
+          </div>
+
+          <div class="champ-contact">
+            <label for="email-contact">Adresse e-mail *</label>
+
+            <input
+              type="email"
+              id="email-contact"
+              name="email"
+              placeholder="exemple@domaine.com"
+              required
+            >
+          </div>
+
+          <div class="champ-contact">
+            <label for="sujet-contact">Sujet</label>
+
+            <input
+              type="text"
+              id="sujet-contact"
+              name="sujet"
+              placeholder="Objet de votre message"
+            >
+          </div>
+
+          <div class="champ-contact">
+            <label for="message-contact">Votre message *</label>
+
+            <textarea
+              id="message-contact"
+              name="message"
+              rows="5"
+              placeholder="Écrivez votre message ici..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="bouton-contact">
+            Envoyer le message
+          </button>
+
+          <p id="message-contact-statut" aria-live="polite"></p>
+
+        </form>
+
+      </div>
+
+      <!-- INFORMATIONS DE CONTACT -->
+      <aside class="contact-informations">
+
+        <div class="contact-informations-entete">
+
+          <span class="contact-bulle">✉</span>
+
+          <div>
+            <h2>Restons en contact</h2>
+            <p>Nous sommes à votre écoute.</p>
+          </div>
+
+        </div>
+
+        <div class="contact-informations-corps">
+
+          <h3>À propos du projet</h3>
+
+          <p>
+            CartoDrone est un projet pédagogique consacré
+            à la cartographie agricole, à l'étude des sols
+            et aux outils numériques.
+          </p>
+
+          <div class="contact-separation"></div>
+
+          <div class="contact-information-ligne">
+
+            <span class="contact-petite-icone">✉</span>
+
+            <div>
+              <h3>Adresse e-mail</h3>
+              <p>À compléter par l'équipe.</p>
+            </div>
+
+          </div>
+
+          <div class="contact-information-ligne">
+
+            <span class="contact-petite-icone">☎</span>
+
+            <div>
+              <h3>Téléphone</h3>
+              <p>Facultatif — à compléter.</p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+    </section>
+
   </main>
 
+  <!-- PIED DE PAGE -->
   <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+    <p>
+      CartoDrone · Brief 3 · Décembre 2026 · Abo Kouamé Josué
+    </p>
   </footer>
+
 </body>
 </html>
