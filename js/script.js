@@ -88,7 +88,9 @@ if (typeof analyseSol !== "undefined") {
 
 // ===== OUTIL DE RECOMMANDATION (pages/recommandation.html) =====
 
-// On récupère les éléments du formulaire.
+/* ===== OUTIL DE RECOMMANDATION ===== */
+
+// Récupération des éléments du formulaire.
 const formulaireRecommandation = document.querySelector(
   "#formulaire-recommandation"
 );
@@ -96,11 +98,8 @@ const formulaireRecommandation = document.querySelector(
 const listeCultures = document.querySelector("#culture");
 const champSuperficie = document.querySelector("#superficie");
 
-// On vérifie que nous sommes sur la page Recommandation
-// et que les données des cultures sont disponibles.
+// Vérification des éléments et des données.
 if (
-
-    
   formulaireRecommandation &&
   listeCultures &&
   champSuperficie &&
@@ -110,28 +109,77 @@ if (
   // ===== AFFICHER LES CULTURES =====
 
   besoinsCultures.forEach(function (culture) {
-
     const option = document.createElement("option");
 
     option.value = culture.id;
     option.textContent = culture.nom;
 
     listeCultures.appendChild(option);
+  });
+
+  // ===== AFFICHER LA PHOTO =====
+
+  const imageCulture = document.querySelector("#image-culture");
+
+  listeCultures.addEventListener("change", function () {
+
+    const cultureChoisie = besoinsCultures.find(function (culture) {
+      return culture.id === listeCultures.value;
+    });
+
+    if (cultureChoisie && cultureChoisie.image && imageCulture) {
+      imageCulture.src = cultureChoisie.image;
+      imageCulture.alt = "Culture de " + cultureChoisie.nom;
+    }
+  });
+
+  // ===== TRAITER LE FORMULAIRE =====
+
+  formulaireRecommandation.addEventListener("submit", function (evenement) {
+
+    // Empêcher le rechargement de la page.
+    evenement.preventDefault();
+
+    const identifiantCulture = listeCultures.value;
+    const superficie = Number(champSuperficie.value);
+
+    const cultureChoisie = besoinsCultures.find(function (culture) {
+      return culture.id === identifiantCulture;
+    });
+
+    const resultatStatut = document.querySelector("#resultat-statut");
+    const resultatMessage = document.querySelector("#resultat-message");
+
+    // Vérifier les informations saisies.
+    if (
+      !cultureChoisie ||
+      !Number.isFinite(superficie) ||
+      superficie <= 0
+    ) {
+      resultatStatut.textContent = "Informations invalides";
+      resultatMessage.textContent =
+        "Choisissez une culture et indiquez une superficie valide.";
+      return;
+    }
+
+    // Vérifier si les analyses du sol sont disponibles.
+    if (
+      typeof analyseSol === "undefined" ||
+      analyseSol.ph === null ||
+      analyseSol.azote === null ||
+      analyseSol.phosphore === null ||
+      analyseSol.potassium === null ||
+      analyseSol.matiereOrganique === null ||
+      analyseSol.texture === null
+    ) {
+      resultatStatut.textContent = "Analyse en attente";
+      resultatMessage.textContent =
+        "Les résultats du laboratoire sont nécessaires pour établir une recommandation fiable.";
+      return;
+    }
 
   });
 
 }
-const imageCulture = document.querySelector("#image-culture");
-
-listeCultures.addEventListener("change", function () {
-  const cultureChoisie = besoinsCultures.find(function (culture) {
-    return culture.id === listeCultures.value;
-  });
-
-  if (cultureChoisie && cultureChoisie.image && imageCulture) {
-    imageCulture.src = cultureChoisie.image;
-    imageCulture.alt = "Culture de " + cultureChoisie.nom;
-  }
-});
 
 // ===== FORMULAIRE DE CONTACT (pages/contact.html) =====

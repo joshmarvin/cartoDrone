@@ -1,17 +1,26 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="Le projet CartoDrone : contexte, auteur, partenaires, sources et crédits.">
+
+  <meta name="description" content="Découvrez CartoDrone, son concepteur, ses objectifs et son rôle dans la cartographie agricole et l'étude des sols.">
+
   <title>À propos — CartoDrone</title>
+
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/script.js" defer></script>
 </head>
+
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
+
+  <!-- EN-TÊTE -->
+  <header class="entete">
+    <a href="../index.html" class="logo">
+      <img src="../images/logo-cartodrone.png" alt="Logo CartoDrone">
+    </a>
+
     <nav aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
@@ -25,18 +34,138 @@
     </nav>
   </header>
 
-  <main>
-    <h1>À propos</h1>
+  <!-- CONTENU PRINCIPAL -->
+  <main class="page-a-propos">
 
-    <!-- TODO :
-      Présentez-vous, le contexte du projet (formation, cours de pédologie),
-      les partenaires du terrain, les sources de vos données et les crédits
-      des images et des vidéos.
-    -->
+    <!-- INTRODUCTION -->
+    <section class="apropos-intro">
+      <h1>À propos de CartoDrone</h1>
+      <p>
+        Un projet pédagogique au service de la compréhension
+        des sols et de l'agriculture.
+      </p>
+    </section>
+
+    <!-- PRESENTATION DU PROJET -->
+    <section class="apropos-projet">
+
+      <div class="apropos-icone">
+        <span>🌱</span>
+      </div>
+
+      <div class="apropos-description">
+        <h2>Notre projet</h2>
+
+        <p>
+          CartoDrone est un site web pédagogique qui présente
+          la cartographie d'une parcelle par drone et GPS,
+          l'observation d'une fosse pédologique et les analyses
+          du sol pour aider à comprendre son potentiel agricole.
+        </p>
+      </div>
+
+      <div class="apropos-image">
+        <img
+          src="../images/1drone.png"
+          alt="Drone utilisé pour illustrer la cartographie agricole">
+      </div>
+
+    </section>
+
+    <!-- PRESENTATION DU CONCEPTEUR ET OBJECTIFS -->
+    <section class="apropos-grille">
+
+      <!-- CONCEPTEUR -->
+      <article class="carte-concepteur">
+
+        <h2>Le concepteur du projet</h2>
+
+        <div class="concepteur-contenu">
+
+          <div class="concepteur-photo">
+            <img
+              src="../images/photopro.jpg"
+              alt="Portrait de Abo Kouamé Josué">
+          </div>
+
+          <div class="concepteur-informations">
+
+            <h3>Abo Kouamé Josué</h3>
+
+            <span class="concepteur-role">
+              Concepteur et développeur
+            </span>
+
+            <p>Étudiant à la Digital Farming School (DFS)</p>
+
+            <p>AGRITECH (en formation)</p>
+
+            <p>Projet pédagogique — Brief 3</p>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- OBJECTIFS -->
+      <article class="carte-objectifs">
+
+        <h2>Les objectifs du projet</h2>
+
+        <div class="objectif-ligne">
+          <div class="objectif-icone">⬡</div>
+
+          <div>
+            <h3>Cartographier</h3>
+            <p>
+              Visualiser la parcelle et ses caractéristiques spatiales.
+            </p>
+          </div>
+        </div>
+
+        <div class="objectif-ligne">
+          <div class="objectif-icone">▱</div>
+
+          <div>
+            <h3>Étudier le sol</h3>
+            <p>
+              Observer les horizons et comprendre les analyses.
+            </p>
+          </div>
+        </div>
+
+        <div class="objectif-ligne">
+          <div class="objectif-icone">🌿</div>
+
+          <div>
+            <h3>Orienter les cultures</h3>
+            <p>
+              Comparer les besoins des cultures aux caractéristiques du sol.
+            </p>
+          </div>
+        </div>
+
+      </article>
+
+    </section>
+
+    <!-- CREDITS -->
+    <section class="apropos-credits">
+      <p>
+        Projet pédagogique — Brief 3 • Informations et crédits
+        à compléter par l'équipe du projet.
+      </p>
+    </section>
+
   </main>
 
+  <!-- PIED DE PAGE -->
   <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+    <p>
+      CartoDrone · Brief 3 · Décembre 2026 · Abo Kouamé Josué
+    </p>
   </footer>
+
 </body>
 </html>
